@@ -1,31 +1,52 @@
 {
   "EdFringe": {
-    "last_checked": "2026-12-08T10:44:30.827266",
-    "mentions_2027": true
+    "last_checked": "2026-12-08T15:29:13.747324+00:00",
+    "mentions_2027": true,
+    "url": "https://www.edfringe.com",
+    "http_status": 200,
+    "matched_shows": []
   },
   "Pleasance": {
-    "last_checked": "2026-12-08T10:44:31.127554",
-    "mentions_2027": true
+    "last_checked": "2026-12-08T15:29:14.408589+00:00",
+    "mentions_2027": true,
+    "url": "https://www.pleasance.co.uk",
+    "http_status": 200,
+    "matched_shows": []
   },
   "Monkey Barrel": {
-    "last_checked": "2026-12-08T10:44:33.229137",
-    "mentions_2027": false
+    "last_checked": "2026-12-08T15:29:16.857691+00:00",
+    "mentions_2027": false,
+    "url": "https://www.monkeybarrelcomedy.com",
+    "http_status": 200,
+    "matched_shows": []
   },
   "Underbelly": {
-    "last_checked": "2026-12-08T10:44:33.411373",
-    "mentions_2027": true
+    "last_checked": "2026-12-08T15:29:17.462116+00:00",
+    "mentions_2027": true,
+    "url": "https://www.underbellyedinburgh.co.uk",
+    "http_status": 200,
+    "matched_shows": []
   },
   "Assembly": {
-    "last_checked": "2026-12-08T10:44:33.899747",
-    "mentions_2027": false
+    "last_checked": "2026-12-08T15:29:18.280703+00:00",
+    "mentions_2027": false,
+    "url": "https://www.assemblyfestival.com",
+    "http_status": 200,
+    "matched_shows": []
   },
   "Summerhall": {
-    "last_checked": "2026-12-08T10:44:34.628347",
-    "mentions_2027": false
+    "last_checked": "2026-12-08T15:29:19.293363+00:00",
+    "mentions_2027": false,
+    "url": "https://www.summerhall.co.uk",
+    "http_status": 200,
+    "matched_shows": []
   },
   "Traverse": {
-    "last_checked": "2026-12-08T10:44:34.820364",
-    "mentions_2027": true
+    "last_checked": "2026-12-08T15:29:19.785701+00:00",
+    "mentions_2027": true,
+    "url": "https://www.traverse.co.uk",
+    "http_status": 200,
+    "matched_shows": []
   },
   "official_2027_schedule": {
     "last_verified": "2026-12-08T10:45:00Z",
@@ -48,7 +69,7 @@
       "venue": "Pleasance",
       "on_sale": false,
       "next_date": null,
-      "notes": "Not yet on sale; 2027 mentions are general venue/planning content. Expect announcements spring–June 2027."
+      "notes": "Not yet on sale; 2027 mentions are general venue/planning content. Expect announcements spring\u2013June 2027."
     },
     "Monkey Barrel Headliners": {
       "venue": "Monkey Barrel",
