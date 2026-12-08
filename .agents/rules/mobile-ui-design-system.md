@@ -12,7 +12,9 @@ Whenever creating or modifying `index.html`, CSS, or any frontend UI component i
    - Respect device safe areas using `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)` so content never collides with Android status bars or gesture handles.
 
 2. **Visual Hierarchy, Color & Contrast:**
-   - Maintain a high-contrast dark slate/charcoal palette (`#09090b` background, `#18181b` elevated cards, `#27272a` borders) with festival crimson (`#e11d48`) for primary actions and amber (`#f59e0b`) for release highlights.
+   - Base surfaces: Deep midnight-navy/slate (`#070b14` background, `#0f172a` elevated cards, `#1e293b` borders) so both coral pink and cobalt blue pop cleanly with WCAG AA (`>= 4.5:1`) text contrast.
+   - Primary Accent (Coral Pink): `#ff6b6b` (hover/active `#ff5252`) for primary buttons, active tabs, and "On Sale" badges.
+   - Secondary Accent (Cobalt Blue): `#2563eb` (bright highlight `#3b82f6`) for secondary actions, countdown timers, headers, and release-wave highlights.
    - Ensure all body text meets WCAG AA contrast (`>= 4.5:1`) and never set base body font size below `16px` on inputs (to prevent mobile browsers from auto-zooming on focus).
    - Use consistent, color-coded hub pills for Edinburgh venues (Pleasance, Monkey Barrel, Underbelly, Assembly, Summerhall, Traverse).
 

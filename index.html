@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#e11d48" />
+  <meta name="theme-color" content="#2563eb" />
   <meta name="description" content="Edinburgh Festival Fringe 2027 Ticket Watchdog & August Day Scheduler" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,8 +11,8 @@
   <title>Fringe Radar 2027</title>
 
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="https://placehold.co/192x192/e11d48/ffffff.png?text=F27" />
-  <link rel="apple-touch-icon" href="https://placehold.co/192x192/e11d48/ffffff.png?text=F27" />
+  <link rel="icon" type="image/png" href="https://placehold.co/192x192/2563eb/ffffff.png?text=F27" />
+  <link rel="apple-touch-icon" href="https://placehold.co/192x192/2563eb/ffffff.png?text=F27" />
 
   <!-- Editorial Display & Clean UI Typography (graceful offline system fallbacks) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,68 +43,75 @@
 
   <style>
     :root {
-      --bg: #09090b;
-      --surface: #18181b;
-      --surface-elevated: #1f1f24;
-      --surface-inset: #111114;
-      --border: #27272a;
-      --border-strong: #3f3f46;
+      /* Base Surfaces — Deep Midnight-Navy / Slate */
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-elevated: #172033;
+      --surface-inset: #0a1020;
+      --border: #1e293b;
+      --border-strong: #334155;
 
-      /* High-contrast typography (>= 4.5:1 WCAG AA on #09090b and #18181b) */
-      --text: #fafafa;
-      --text-secondary: #d4d4d8;
-      --text-muted: #a1a1aa;
+      /* High-Contrast WCAG AA+ Typography */
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
 
-      /* Festival crimson & warm amber highlights */
-      --crimson: #e11d48;
-      --crimson-hover: #f43f5e;
-      --crimson-soft: rgba(225, 29, 72, 0.16);
-      --crimson-border: rgba(225, 29, 72, 0.48);
-      --crimson-glow: rgba(225, 29, 72, 0.34);
+      /* Primary Accent — Coral Pink (#ff6b6b / #ff5252) */
+      --coral: #ff6b6b;
+      --coral-hover: #ff5252;
+      --coral-text: #ff8585;
+      --coral-on-fill: #070b14;
+      --coral-soft: rgba(255, 107, 107, 0.16);
+      --coral-border: rgba(255, 107, 107, 0.5);
+      --coral-glow: rgba(255, 107, 107, 0.34);
 
-      --amber: #f59e0b;
-      --amber-text: #fcd34d;
-      --amber-soft: rgba(245, 158, 11, 0.16);
-      --amber-border: rgba(245, 158, 11, 0.42);
+      /* Secondary Accent — Cobalt Blue (#2563eb / #3b82f6) */
+      --cobalt: #2563eb;
+      --cobalt-bright: #3b82f6;
+      --cobalt-text: #93c5fd;
+      --cobalt-soft: rgba(37, 99, 235, 0.2);
+      --cobalt-border: rgba(59, 130, 246, 0.52);
+      --cobalt-glow: rgba(37, 99, 235, 0.36);
 
+      /* Semantic Status Colors */
       --emerald: #10b981;
       --emerald-text: #6ee7b7;
-      --emerald-soft: rgba(16, 185, 129, 0.15);
-      --emerald-border: rgba(16, 185, 129, 0.4);
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --emerald-border: rgba(16, 185, 129, 0.44);
 
       --danger: #ef4444;
       --danger-text: #fecaca;
       --danger-soft: rgba(239, 68, 68, 0.18);
-      --danger-border: rgba(239, 68, 68, 0.55);
+      --danger-border: rgba(239, 68, 68, 0.58);
 
-      /* Venue Hub Colors (consistent color-coded pills) */
+      /* Consistent Color-Coded Edinburgh Venue Hub Pills */
       --v-pleasance-fg: #6ee7b7;
       --v-pleasance-bg: rgba(16, 185, 129, 0.16);
-      --v-pleasance-bd: rgba(16, 185, 129, 0.42);
+      --v-pleasance-bd: rgba(16, 185, 129, 0.44);
 
       --v-monkey-fg: #fcd34d;
       --v-monkey-bg: rgba(245, 158, 11, 0.16);
-      --v-monkey-bd: rgba(245, 158, 11, 0.44);
+      --v-monkey-bd: rgba(245, 158, 11, 0.45);
 
       --v-underbelly-fg: #d8b4fe;
-      --v-underbelly-bg: rgba(168, 85, 247, 0.17);
-      --v-underbelly-bd: rgba(168, 85, 247, 0.45);
+      --v-underbelly-bg: rgba(168, 85, 247, 0.18);
+      --v-underbelly-bd: rgba(168, 85, 247, 0.46);
 
-      --v-assembly-fg: #7dd3fc;
-      --v-assembly-bg: rgba(56, 189, 248, 0.16);
-      --v-assembly-bd: rgba(56, 189, 248, 0.42);
+      --v-assembly-fg: #93c5fd;
+      --v-assembly-bg: rgba(37, 99, 235, 0.22);
+      --v-assembly-bd: rgba(59, 130, 246, 0.52);
 
       --v-summerhall-fg: #fdba74;
-      --v-summerhall-bg: rgba(251, 146, 60, 0.17);
-      --v-summerhall-bd: rgba(251, 146, 60, 0.44);
+      --v-summerhall-bg: rgba(251, 146, 60, 0.18);
+      --v-summerhall-bd: rgba(251, 146, 60, 0.46);
 
-      --v-traverse-fg: #fda4af;
-      --v-traverse-bg: rgba(225, 29, 72, 0.18);
-      --v-traverse-bd: rgba(225, 29, 72, 0.48);
+      --v-traverse-fg: #ff9494;
+      --v-traverse-bg: rgba(255, 107, 107, 0.18);
+      --v-traverse-bd: rgba(255, 107, 107, 0.5);
 
-      --v-edfringe-fg: #fda4af;
-      --v-edfringe-bg: rgba(244, 63, 94, 0.18);
-      --v-edfringe-bd: rgba(244, 63, 94, 0.5);
+      --v-edfringe-fg: #93c5fd;
+      --v-edfringe-bg: rgba(37, 99, 235, 0.22);
+      --v-edfringe-bd: rgba(59, 130, 246, 0.52);
 
       --font-display: "Fraunces", Georgia, "Times New Roman", serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -130,8 +137,8 @@
       padding: 0;
       background: var(--bg);
       background-image:
-        radial-gradient(ellipse 90% 240px at 50% -60px, rgba(225, 29, 72, 0.2), transparent 70%),
-        radial-gradient(ellipse 60% 180px at 90% 40px, rgba(245, 158, 11, 0.08), transparent 70%);
+        radial-gradient(ellipse 95% 260px at 20% -70px, rgba(37, 99, 235, 0.28), transparent 72%),
+        radial-gradient(ellipse 75% 220px at 90% 20px, rgba(255, 107, 107, 0.16), transparent 70%);
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 15px;
@@ -157,7 +164,7 @@
       top: 0;
       z-index: 30;
       padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
-      background: rgba(9, 9, 11, 0.88);
+      background: rgba(7, 11, 20, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
@@ -184,16 +191,16 @@
       height: 42px;
       flex-shrink: 0;
       border-radius: 12px;
-      background: linear-gradient(145deg, #e11d48 0%, #9f1239 100%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 45%, #ff6b6b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       display: grid;
       place-items: center;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 17px;
-      color: #fff;
+      color: #ffffff;
       letter-spacing: -0.02em;
-      box-shadow: 0 6px 20px var(--crimson-glow);
+      box-shadow: 0 6px 20px var(--cobalt-glow);
     }
 
     .brand-copy {
@@ -201,11 +208,11 @@
     }
 
     .brand-kicker {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--amber-text);
+      color: var(--cobalt-text);
       line-height: 1.2;
     }
 
@@ -233,7 +240,7 @@
       background: var(--surface);
       color: var(--text);
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
@@ -247,27 +254,41 @@
       background: var(--surface-elevated);
     }
 
+    /* Primary Coral Pink CTA — dark midnight text gives 7.15:1 WCAG AAA contrast */
     .btn-primary {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #fff;
-      box-shadow: 0 6px 20px var(--crimson-glow);
+      background: var(--coral);
+      border-color: var(--coral);
+      color: var(--coral-on-fill);
+      box-shadow: 0 6px 20px var(--coral-glow);
     }
 
-    .btn-primary:hover {
-      background: var(--crimson-hover);
-      border-color: var(--crimson-hover);
+    .btn-primary:hover,
+    .btn-primary:active {
+      background: var(--coral-hover);
+      border-color: var(--coral-hover);
     }
 
-    .btn-amber {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: var(--amber-text);
+    /* Secondary Cobalt Blue CTA — crisp white text gives 5.33:1 WCAG AA contrast */
+    .btn-cobalt {
+      background: var(--cobalt);
+      border-color: var(--cobalt-bright);
+      color: #ffffff;
+      box-shadow: 0 6px 18px var(--cobalt-glow);
+    }
+
+    .btn-cobalt:hover {
+      background: var(--cobalt-bright);
+    }
+
+    .btn-cobalt-soft {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt-border);
+      color: var(--cobalt-text);
     }
 
     .btn-ghost {
       background: transparent;
-      border-color: var(--border);
+      border-color: var(--border-strong);
       color: var(--text-secondary);
     }
 
@@ -282,6 +303,9 @@
       width: 48px;
       height: 48px;
       border-radius: 12px;
+      border-color: var(--cobalt-border);
+      background: var(--cobalt-soft);
+      color: var(--cobalt-text);
     }
 
     .btn-full {
@@ -309,7 +333,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Editorial Section Headers */
+    /* Editorial Section Headers (Cobalt Blue Accent) */
     .section-head {
       display: flex;
       align-items: baseline;
@@ -335,13 +359,13 @@
 
     .section-meta {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 0.03em;
+      font-weight: 700;
+      color: var(--cobalt-text);
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
-    /* Horizontal Scroll Containers (safe touch scroll, no root overflow) */
+    /* Horizontal Scroll Containers (safe touch scroll, zero root overflow) */
     .h-scroll {
       display: flex;
       gap: 8px;
@@ -372,10 +396,10 @@
 
     .quick-launch-label span {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--amber-text);
+      color: var(--cobalt-text);
     }
 
     .quick-launch-label small {
@@ -404,6 +428,11 @@
       transform: scale(0.96);
     }
 
+    .bo-pill:hover {
+      border-color: var(--cobalt-bright);
+      background: var(--surface-elevated);
+    }
+
     .bo-pill .bo-dot {
       width: 9px;
       height: 9px;
@@ -414,15 +443,20 @@
     .bo-pill .bo-tag {
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--surface-elevated);
       color: var(--text-secondary);
     }
 
     .bo-pill .bo-tag.live {
-      background: var(--amber-soft);
-      color: var(--amber-text);
+      background: var(--cobalt-soft);
+      color: var(--cobalt-text);
+    }
+
+    .bo-pill .bo-tag.match {
+      background: var(--coral-soft);
+      color: var(--coral-text);
     }
 
     /* Color-Coded Venue Hub Pills */
@@ -477,16 +511,17 @@
       background: currentColor;
     }
 
-    .badge-amber   { background: var(--amber-soft);   color: var(--amber-text);   border: 1px solid var(--amber-border); }
+    .badge-coral   { background: var(--coral-soft);   color: var(--coral-text);   border: 1px solid var(--coral-border); }
+    .badge-coral-solid { background: var(--coral);    color: var(--coral-on-fill); border: 1px solid var(--coral); }
+    .badge-cobalt  { background: var(--cobalt-soft);  color: var(--cobalt-text);  border: 1px solid var(--cobalt-border); }
     .badge-emerald { background: var(--emerald-soft); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
-    .badge-crimson { background: var(--crimson-soft); color: #fda4af;             border: 1px solid var(--crimson-border); }
     .badge-danger  { background: var(--danger-soft);  color: var(--danger-text);  border: 1px solid var(--danger-border); }
     .badge-neutral { background: var(--surface-elevated); color: var(--text-secondary); border: 1px solid var(--border-strong); }
 
-    /* Push Alert Editorial Card */
+    /* Push Alert Editorial Card (Cobalt + Coral Synergy) */
     .push-card {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.2) 0%, #18181b 62%);
-      border: 1px solid var(--crimson-border);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.24) 0%, #0f172a 58%, rgba(255, 107, 107, 0.14) 100%);
+      border: 1px solid var(--cobalt-border);
       border-radius: var(--radius);
       padding: 16px;
       display: flex;
@@ -507,6 +542,7 @@
       font-size: 18px;
       font-weight: 700;
       line-height: 1.2;
+      color: var(--text);
     }
 
     .push-card p {
@@ -515,7 +551,7 @@
       color: var(--text-secondary);
     }
 
-    /* Official Release Waves Programme Grid */
+    /* Official Release Waves Programme Grid (Cobalt Blue Highlights) */
     .wave-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -531,7 +567,7 @@
     .wave-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 2px solid var(--amber);
+      border-top: 3px solid var(--cobalt-bright);
       border-radius: var(--radius-sm);
       padding: 12px;
       display: flex;
@@ -540,16 +576,20 @@
     }
 
     .wave-card.is-primary {
-      border-top-color: var(--crimson);
-      background: linear-gradient(180deg, rgba(225, 29, 72, 0.1), var(--surface));
+      border-top-color: var(--coral);
+      background: linear-gradient(180deg, rgba(255, 107, 107, 0.1), var(--surface));
     }
 
     .wave-kicker {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--amber-text);
+      color: var(--cobalt-text);
+    }
+
+    .wave-card.is-primary .wave-kicker {
+      color: var(--coral-text);
     }
 
     .wave-date {
@@ -560,9 +600,10 @@
     }
 
     .wave-eta {
+      font-family: var(--font-mono);
       font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--cobalt-text);
     }
 
     /* Editorial Watchlist Status Cards */
@@ -588,6 +629,11 @@
       flex-direction: column;
       gap: 12px;
       position: relative;
+    }
+
+    .watch-card.is-on-sale {
+      border-color: var(--coral-border);
+      background: linear-gradient(180deg, rgba(255, 107, 107, 0.1), var(--surface));
     }
 
     .watch-badges {
@@ -649,7 +695,7 @@
     }
 
     .bo-status-card:hover {
-      border-color: var(--border-strong);
+      border-color: var(--cobalt-bright);
       background: var(--surface-elevated);
     }
 
@@ -665,10 +711,10 @@
       margin-top: 2px;
     }
 
-    /* TAB 2: NEXT UP HERO CARD (Ticket Stub Editorial Treatment) */
+    /* TAB 2: NEXT UP HERO CARD (Midnight-Cobalt & Coral Ticket Stub) */
     .next-up-hero {
-      background: linear-gradient(155deg, #211419 0%, #18181b 52%, #18181b 100%);
-      border: 1px solid var(--crimson-border);
+      background: linear-gradient(155deg, rgba(37, 99, 235, 0.24) 0%, #0f172a 54%, rgba(255, 107, 107, 0.12) 100%);
+      border: 1px solid var(--cobalt-border);
       border-radius: 20px;
       padding: 18px;
       margin-bottom: 16px;
@@ -689,7 +735,7 @@
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--amber-text);
+      color: var(--coral-text);
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -717,13 +763,13 @@
     .next-up-time {
       font-family: var(--font-mono);
       font-weight: 700;
-      color: var(--text);
+      color: var(--cobalt-text);
     }
 
     /* Large Readable Booking Reference Ticket Stub Box */
     .ref-hero-box {
       background: var(--surface-inset);
-      border: 1px dashed var(--border-strong);
+      border: 1px dashed var(--cobalt-border);
       border-radius: 14px;
       padding: 12px 14px;
       display: flex;
@@ -746,7 +792,7 @@
       font-size: 20px;
       font-weight: 700;
       letter-spacing: 0.04em;
-      color: var(--amber-text);
+      color: var(--text);
       word-break: break-all;
     }
 
@@ -754,12 +800,6 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 8px;
-    }
-
-    @media (min-width: 440px) {
-      .next-up-actions {
-        grid-template-columns: 1fr auto;
-      }
     }
 
     /* Swipeable August Date Selector Strip */
@@ -817,7 +857,7 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--amber);
+      background: var(--cobalt-bright);
     }
 
     .day-pill .d-dot.clash {
@@ -826,25 +866,25 @@
     }
 
     .day-pill.active {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      box-shadow: 0 6px 20px var(--crimson-glow);
+      background: var(--coral);
+      border-color: var(--coral);
+      box-shadow: 0 6px 20px var(--coral-glow);
     }
 
     .day-pill.active .dow,
     .day-pill.active .num {
-      color: #fff;
+      color: var(--coral-on-fill);
     }
 
     .day-pill.active .d-dot {
-      background: #fff;
+      background: var(--coral-on-fill);
     }
 
     .day-pill.active .d-dot.clash {
-      background: #fef08a;
+      background: #ffffff;
     }
 
-    /* Planner Toolbar Grid */
+    /* Planner Toolbar Strip */
     .planner-tools {
       display: flex;
       gap: 8px;
@@ -876,8 +916,8 @@
 
     .show-card.is-clash {
       border-color: var(--danger-border);
-      background: linear-gradient(180deg, rgba(239, 68, 68, 0.12), var(--surface));
-      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.22);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.14), var(--surface));
+      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.24);
     }
 
     .show-top {
@@ -891,7 +931,7 @@
       font-family: var(--font-mono);
       font-size: 14px;
       font-weight: 700;
-      color: var(--amber-text);
+      color: var(--cobalt-text);
     }
 
     .show-title {
@@ -959,7 +999,7 @@
     }
 
     .transfer-bar.is-ok {
-      border-left-color: var(--emerald);
+      border-left-color: var(--cobalt-bright);
     }
 
     .transfer-bar.is-clash {
@@ -976,13 +1016,13 @@
       align-items: center;
       gap: 6px;
       min-height: 48px;
-      padding: 0 12px;
+      padding: 0 14px;
       border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-elevated);
+      border: 1px solid var(--cobalt-border);
+      background: var(--cobalt-soft);
       font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
+      font-weight: 700;
+      color: var(--cobalt-text);
     }
 
     .day-divider {
@@ -996,7 +1036,7 @@
       font-family: var(--font-display);
       font-size: 16px;
       font-weight: 600;
-      color: var(--amber-text);
+      color: var(--cobalt-text);
     }
 
     /* Empty State */
@@ -1021,14 +1061,14 @@
       color: var(--text-secondary);
     }
 
-    /* Bottom Navigation Bar (Thumb-Reach Ergonomics, 48px+ targets) */
+    /* Bottom Navigation Bar (Coral Pink Active Tab Indicator) */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 40;
-      background: rgba(9, 9, 11, 0.94);
+      background: rgba(7, 11, 20, 0.94);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--border);
@@ -1067,21 +1107,21 @@
     }
 
     .nav-tab.active {
-      background: var(--crimson-soft);
-      border-color: var(--crimson-border);
-      color: #fff;
+      background: var(--coral-soft);
+      border-color: var(--coral-border);
+      color: var(--text);
     }
 
     .nav-tab.active svg {
-      color: #fb7185;
+      color: var(--coral);
     }
 
-    /* Slide-Up Bottom Sheets (Modals) */
+    /* Slide-Up Bottom Sheets */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.76);
+      background: rgba(4, 7, 14, 0.78);
       backdrop-filter: blur(6px);
       display: none;
       align-items: flex-end;
@@ -1169,7 +1209,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--text-secondary);
+      color: var(--cobalt-text);
     }
 
     /* >= 16px font size on all inputs/selects to prevent mobile auto-zoom, min-height 48px */
@@ -1177,7 +1217,7 @@
     .field select {
       width: 100%;
       min-height: 48px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border-strong);
       background: var(--bg);
@@ -1188,8 +1228,8 @@
 
     .field input:focus,
     .field select:focus {
-      border-color: var(--crimson);
-      box-shadow: 0 0 0 3px var(--crimson-soft);
+      border-color: var(--cobalt-bright);
+      box-shadow: 0 0 0 3px var(--cobalt-soft);
     }
 
     .chip-row {
@@ -1212,9 +1252,10 @@
       cursor: pointer;
     }
 
-    .chip-btn:hover, .chip-btn.selected {
-      border-color: var(--crimson);
-      background: var(--crimson-soft);
+    .chip-btn:hover {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      color: var(--coral-text);
     }
 
     /* Walking Matrix Table */
@@ -1243,12 +1284,12 @@
       font-family: var(--font-sans);
       font-weight: 700;
       font-size: 12px;
-      color: var(--text-secondary);
+      color: var(--cobalt-text);
     }
 
     .walk-short { color: var(--emerald-text); }
-    .walk-med   { color: var(--amber-text); }
-    .walk-long  { color: var(--danger-text); font-weight: 700; }
+    .walk-med   { color: var(--cobalt-text); }
+    .walk-long  { color: var(--coral-text); font-weight: 700; }
 
     /* Toast Notification */
     .toast {
@@ -1256,8 +1297,8 @@
       left: 50%;
       bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 16px);
       transform: translateX(-50%) translateY(16px);
-      background: #27272a;
-      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      border: 1px solid var(--cobalt-border);
       color: var(--text);
       padding: 12px 18px;
       border-radius: 999px;
@@ -1318,7 +1359,7 @@
             <h2>Drop-Minute Push Alerts</h2>
             <p id="pushStatusText">Instant Android alerts via OneSignal whenever a 2027 wave or watchlist show opens.</p>
           </div>
-          <span class="badge badge-amber">Hourly</span>
+          <span class="badge badge-cobalt">Hourly</span>
         </div>
         <button class="btn btn-primary btn-full" id="enablePushBtn">🔔 Enable Push Alerts</button>
       </div>
@@ -1337,7 +1378,7 @@
       </div>
       <div class="action-row" style="margin-bottom: 12px;">
         <button class="btn btn-primary" id="openAddWatchBtn" style="flex:1;">+ Track Show</button>
-        <button class="btn" id="exportWatchlistBtn">Export JSON</button>
+        <button class="btn btn-cobalt-soft" id="exportWatchlistBtn">Export JSON</button>
       </div>
       <div class="stack" id="watchlistContainer"></div>
 
@@ -1368,8 +1409,8 @@
       <!-- One-Handed Planner Actions (Scrollable 48px buttons) -->
       <div class="planner-tools" role="toolbar" aria-label="Planner actions">
         <button class="btn btn-primary" id="openAddShowBtn">+ Add Show</button>
-        <button class="btn btn-amber" id="exportIcsBtn">📅 Export .ics</button>
-        <button class="btn" id="openMatrixBtn">🚶 Walk Matrix</button>
+        <button class="btn btn-cobalt" id="exportIcsBtn">📅 Export .ics</button>
+        <button class="btn btn-cobalt-soft" id="openMatrixBtn">🚶 Walk Matrix</button>
         <button class="btn" id="exportPlannerBtn">⬇ Export JSON</button>
         <button class="btn" id="importPlannerBtn">⬆ Import JSON</button>
         <input type="file" id="importFileInput" accept="application/json,.json" hidden />
@@ -1465,7 +1506,7 @@
         </div>
         <div class="form-row">
           <div class="field">
-            <label for="showDateInput">August 2027 Date</label>
+            <label for="showDateInput">August Date</label>
             <select id="showDateInput" required></select>
           </div>
           <div class="field">
@@ -1532,13 +1573,13 @@
       "use strict";
 
       const BOX_OFFICES = [
-        { name: "EdFringe",      short: "EdFringe",      url: "https://www.edfringe.com",              dot: "#f43f5e", cls: "venue-edfringe" },
+        { name: "EdFringe",      short: "EdFringe",      url: "https://www.edfringe.com",              dot: "#3b82f6", cls: "venue-edfringe" },
         { name: "Pleasance",     short: "Pleasance",     url: "https://www.pleasance.co.uk",           dot: "#10b981", cls: "venue-pleasance" },
         { name: "Monkey Barrel", short: "Monkey Barrel", url: "https://www.monkeybarrelcomedy.com",    dot: "#f59e0b", cls: "venue-monkey" },
         { name: "Underbelly",    short: "Underbelly",    url: "https://www.underbellyedinburgh.co.uk", dot: "#a855f7", cls: "venue-underbelly" },
-        { name: "Assembly",      short: "Assembly",      url: "https://www.assemblyfestival.com",      dot: "#38bdf8", cls: "venue-assembly" },
+        { name: "Assembly",      short: "Assembly",      url: "https://www.assemblyfestival.com",      dot: "#3b82f6", cls: "venue-assembly" },
         { name: "Summerhall",    short: "Summerhall",    url: "https://www.summerhall.co.uk",          dot: "#fb923c", cls: "venue-summerhall" },
-        { name: "Traverse",      short: "Traverse",      url: "https://www.traverse.co.uk",            dot: "#fb7185", cls: "venue-traverse" }
+        { name: "Traverse",      short: "Traverse",      url: "https://www.traverse.co.uk",            dot: "#ff6b6b", cls: "venue-traverse" }
       ];
 
       const PLANNER_VENUES = [
@@ -1767,18 +1808,19 @@
           const has2027 = Boolean(info.mentions_2027);
           const matches = Array.isArray(info.matched_shows) ? info.matched_shows : [];
           const tag = matches.length ? `${matches.length} Match` : (has2027 ? "2027" : "Open ↗");
+          const tagCls = matches.length ? "match" : (has2027 ? "live" : "");
           return `
             <a class="bo-pill" href="${bo.url}" target="_blank" rel="noopener noreferrer">
               <span class="bo-dot" style="background:${bo.dot};"></span>
               <span>${escapeHtml(bo.short)}</span>
-              <span class="bo-tag ${has2027 || matches.length ? "live" : ""}">${escapeHtml(tag)}</span>
+              <span class="bo-tag ${tagCls}">${escapeHtml(tag)}</span>
             </a>
           `;
         }).join("");
 
         $("lastScanLabel").textContent = latestCheck ? `Checked ${formatRelativeTime(latestCheck)}` : "Ready";
 
-        // 2. Official Release Waves
+        // 2. Official Release Waves (Cobalt Blue highlight + countdown timers)
         const sched = { ...DEFAULT_SCHEDULE, ...(stateData.official_2027_schedule || {}) };
         const waves = [
           { kicker: "Wave 1",      date: sched.wave_1_on_sale,        primary: true },
@@ -1794,7 +1836,7 @@
           </div>
         `).join("");
 
-        // 3. Watchlist Status Cards
+        // 3. Watchlist Status Cards (Coral Pink "On Sale" badges, Cobalt Blue release-wave badges)
         $("watchCount").textContent = String(watchlistShows.length);
         const wlStatusMap = stateData.watchlist_status || {};
 
@@ -1810,27 +1852,28 @@
           $("watchlistContainer").innerHTML = watchlistShows.map((item, idx) => {
             const extra = wlStatusMap[item.title] || {};
             const st = item.status || "Watchlist";
-            const stClass = st === "On Sale" ? "badge-emerald" : (st === "Booked" ? "badge-crimson" : "badge-amber");
+            const isOnSale = st === "On Sale";
+            const isBooked = st === "Booked";
+            const stBadgeClass = isOnSale ? "badge-coral-solid" : (isBooked ? "badge-emerald" : "badge-cobalt");
 
-            // Derive release-wave badge
             const waveBadge = extra.next_date
               ? `Wave · ${formatShortDate(extra.next_date)}`
-              : (st === "On Sale" ? "Live Now" : (st === "Booked" ? "Secured" : "Spring 2027"));
+              : (isOnSale ? "On Sale Now" : (isBooked ? "Booked" : "Spring 2027"));
 
             const noteText = extra.notes || "Monitoring official box offices hourly for 2027 on-sale updates.";
 
             return `
-              <article class="watch-card">
+              <article class="watch-card ${isOnSale ? "is-on-sale" : ""}">
                 <div class="watch-badges">
                   ${renderVenuePill(item.venue || "EdFringe Official")}
-                  <span class="badge badge-amber">${escapeHtml(waveBadge)}</span>
+                  <span class="badge ${isOnSale ? "badge-coral" : "badge-cobalt"}">${escapeHtml(waveBadge)}</span>
                 </div>
                 <h3 class="watch-title">${escapeHtml(item.title)}</h3>
                 <p class="watch-notes">${escapeHtml(noteText)}</p>
                 <div class="watch-footer">
-                  <button type="button" class="btn ${st === "On Sale" ? "btn-primary" : "btn-ghost"}" data-cycle-watch="${idx}" aria-label="Change status for ${escapeHtml(item.title)}">
-                    <span class="badge ${stClass}" style="border:none; background:transparent; padding:0;"><span class="badge-dot"></span>${escapeHtml(st)}</span>
-                    <span style="font-size:12px; color:var(--text-muted);">↻</span>
+                  <button type="button" class="btn ${isOnSale ? "btn-primary" : "btn-cobalt-soft"}" data-cycle-watch="${idx}" aria-label="Change status for ${escapeHtml(item.title)}">
+                    <span class="badge ${stBadgeClass}" style="border:none; background:transparent; padding:0; color:inherit;"><span class="badge-dot"></span>${escapeHtml(st)}</span>
+                    <span style="font-size:12px; opacity:0.85;">↻</span>
                   </button>
                   <button type="button" class="btn btn-danger" data-del-watch="${idx}">Remove</button>
                 </div>
@@ -1844,7 +1887,7 @@
           const info = stateData[bo.name] || {};
           const has2027 = Boolean(info.mentions_2027);
           const matches = Array.isArray(info.matched_shows) ? info.matched_shows : [];
-          const badgeCls = matches.length ? "badge-crimson" : (has2027 ? "badge-emerald" : "badge-neutral");
+          const badgeCls = matches.length ? "badge-coral-solid" : (has2027 ? "badge-cobalt" : "badge-neutral");
           const badgeTxt = matches.length
             ? `${matches.length} Match${matches.length > 1 ? "es" : ""}`
             : (has2027 ? "2027 Live" : "Watching");
@@ -1952,7 +1995,7 @@
             <div class="next-up-hero">
               <div class="next-up-kicker">
                 <span class="next-up-label">✦ Next Up</span>
-                <span class="badge badge-neutral">Aug 6 – 30</span>
+                <span class="badge badge-cobalt">Aug 6 – 30</span>
               </div>
               <h2 class="next-up-title">Your August Programme Awaits</h2>
               <p style="margin:0 0 14px; font-size:14px; color:var(--text-secondary);">
@@ -1973,7 +2016,7 @@
           <section class="next-up-hero" aria-label="Next upcoming show">
             <div class="next-up-kicker">
               <span class="next-up-label">✦ Next Up</span>
-              <span class="badge badge-amber">${escapeHtml(formatFullShortDate(next.date))}</span>
+              <span class="badge badge-cobalt">${escapeHtml(formatFullShortDate(next.date))}</span>
             </div>
             <h2 class="next-up-title">${escapeHtml(next.title)}</h2>
             <div class="next-up-meta">
@@ -1987,8 +2030,8 @@
                 <div class="ref-hero-code">${hasRef ? escapeHtml(next.bookingRef) : "NO REF SAVED"}</div>
               </div>
               ${hasRef
-                ? `<button type="button" class="btn" data-copy-ref="${escapeHtml(next.bookingRef)}">Copy Ref</button>`
-                : `<button type="button" class="btn" data-edit-show="${escapeHtml(next.id)}">Add Ref</button>`}
+                ? `<button type="button" class="btn btn-cobalt-soft" data-copy-ref="${escapeHtml(next.bookingRef)}">Copy Ref</button>`
+                : `<button type="button" class="btn btn-cobalt-soft" data-edit-show="${escapeHtml(next.id)}">Add Ref</button>`}
             </div>
             <div class="next-up-actions">
               <a class="btn btn-primary btn-full" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">
@@ -2077,7 +2120,7 @@
                 <span>${escapeHtml(d.longLabel)}</span>
                 ${a.clashCount
                   ? `<span class="badge badge-danger">${a.clashCount} clash${a.clashCount > 1 ? "es" : ""}</span>`
-                  : `<span class="badge badge-neutral">${a.sorted.length} show${a.sorted.length > 1 ? "s" : ""}</span>`}
+                  : `<span class="badge badge-cobalt">${a.sorted.length} show${a.sorted.length > 1 ? "s" : ""}</span>`}
               </div>
               ${renderDayCardsHtml(a)}
             `;
@@ -2133,12 +2176,12 @@
                     <div style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; font-weight:700;">Booking Ref</div>
                     <div class="show-ref-text">${escapeHtml(show.bookingRef)}</div>
                   </div>
-                  <button type="button" class="btn" data-copy-ref="${escapeHtml(show.bookingRef)}">Copy</button>
+                  <button type="button" class="btn btn-cobalt-soft" data-copy-ref="${escapeHtml(show.bookingRef)}">Copy</button>
                 </div>
               ` : ""}
 
               <div class="show-footer">
-                <a class="btn btn-ghost" href="${walkUrl}" target="_blank" rel="noopener noreferrer">🚶 Maps</a>
+                <a class="btn btn-cobalt-soft" href="${walkUrl}" target="_blank" rel="noopener noreferrer">🚶 Maps</a>
                 <div style="display:flex; gap:8px;">
                   <button type="button" class="btn" data-edit-show="${escapeHtml(show.id)}">Edit</button>
                   <button type="button" class="btn btn-danger" data-del-show="${escapeHtml(show.id)}">Delete</button>
@@ -2257,7 +2300,7 @@
 
       function initDateDropdown() {
         $("showDateInput").innerHTML = FESTIVAL_DAYS.map((d) =>
-          `<option value="${d.iso}">${d.dow}, ${d.day} Aug 2027</option>`
+          `<option value="${d.iso}">${d.dow} ${d.day} Aug</option>`
         ).join("");
       }
 
@@ -2294,6 +2337,7 @@
         if ("Notification" in window && Notification.permission === "granted") {
           btn.textContent = "✓ Push Alerts Active";
           btn.classList.remove("btn-primary");
+          btn.classList.add("btn-cobalt-soft");
           statusEl.textContent = "Push alerts are active for this device via OneSignal.";
         }
       }

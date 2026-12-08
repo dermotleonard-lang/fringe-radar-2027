@@ -1,6 +1,6 @@
 importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 
-const CACHE_NAME = "fringe-radar-v2";
+const CACHE_NAME = "fringe-radar-v3";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./watchlist.json"];
 
 self.addEventListener("install", (event) => {
