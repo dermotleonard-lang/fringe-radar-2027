@@ -1,0 +1,60 @@
+{
+  "EdFringe": {
+    "last_checked": "2026-12-08T10:44:30.827266",
+    "mentions_2027": true
+  },
+  "Pleasance": {
+    "last_checked": "2026-12-08T10:44:31.127554",
+    "mentions_2027": true
+  },
+  "Monkey Barrel": {
+    "last_checked": "2026-12-08T10:44:33.229137",
+    "mentions_2027": false
+  },
+  "Underbelly": {
+    "last_checked": "2026-12-08T10:44:33.411373",
+    "mentions_2027": true
+  },
+  "Assembly": {
+    "last_checked": "2026-12-08T10:44:33.899747",
+    "mentions_2027": false
+  },
+  "Summerhall": {
+    "last_checked": "2026-12-08T10:44:34.628347",
+    "mentions_2027": false
+  },
+  "Traverse": {
+    "last_checked": "2026-12-08T10:44:34.820364",
+    "mentions_2027": true
+  },
+  "official_2027_schedule": {
+    "last_verified": "2026-12-08T10:45:00Z",
+    "festival_dates": "2027-08-06 to 2027-08-30",
+    "artist_registration_opens": "2027-01-11",
+    "wave_1_on_sale": "2027-02-18",
+    "early_bird_artist_deadline": "2027-03-03",
+    "wave_2_on_sale": "2027-04-01",
+    "wave_3_on_sale": "2027-05-05",
+    "full_programme_launch": "2027-06-02"
+  },
+  "watchlist_status": {
+    "EdFringe Early-Bird Wave 1": {
+      "venue": "EdFringe Official",
+      "on_sale": false,
+      "next_date": "2027-02-18",
+      "notes": "Official first batch reveal & ticket release date confirmed by edfringe.com."
+    },
+    "Pleasance Comedy Reserve / Previews": {
+      "venue": "Pleasance",
+      "on_sale": false,
+      "next_date": null,
+      "notes": "Not yet on sale; 2027 mentions are general venue/planning content. Expect announcements spring–June 2027."
+    },
+    "Monkey Barrel Headliners": {
+      "venue": "Monkey Barrel",
+      "on_sale": false,
+      "next_date": null,
+      "notes": "Not yet on sale and no 2027 Fringe shows listed yet. Expect waves in late winter/spring 2027."
+    }
+  }
+}

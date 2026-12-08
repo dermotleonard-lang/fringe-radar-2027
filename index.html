@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#e11d48" />
+  <meta name="description" content="Edinburgh Festival Fringe 2027 Ticket Watchdog & August Day Scheduler" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fringe 2027" />
+  <title>Fringe Radar 2027</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="https://placehold.co/192x192/e11d48/ffffff.png?text=F27" />
+  <link rel="apple-touch-icon" href="https://placehold.co/192x192/e11d48/ffffff.png?text=F27" />
+
+  <!-- OneSignal Web Push SDK v16 -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    // Register Service Worker for offline caching & OneSignal Web Push
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.warn("Service worker registration failed:", err);
+        });
+      });
+    }
+
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "YOUR_ONESIGNAL_APP_ID",
+        serviceWorkerPath: "OneSignalSDKWorker.js",
+        serviceWorkerParam: { scope: "./" }
+      });
+    });
+  </script>
+
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #18181d;
+      --surface-3: #222229;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --text-dim: #71717a;
+      --accent: #e11d48;
+      --accent-soft: rgba(225, 29, 72, 0.16);
+      --accent-glow: rgba(225, 29, 72, 0.32);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image: radial-gradient(circle at 50% -120px, rgba(225, 29, 72, 0.22), transparent 55%);
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 24px);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px 12px;
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #e11d48, #9f1239);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-3);
+    }
+
+    .icon-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+
+    .icon-btn.primary:hover {
+      background: #f43f5e;
+    }
+
+    .icon-btn.danger {
+      background: var(--red-soft);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Sections */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 22px 0 10px;
+    }
+
+    .section-head:first-child {
+      margin-top: 4px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    /* Push Alert Banner */
+    .push-banner {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.2), rgba(24, 24, 29, 0.95));
+      border: 1px solid rgba(225, 29, 72, 0.35);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .push-copy {
+      flex: 1 1 200px;
+    }
+
+    .push-copy h2 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .push-copy p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Wave Timeline Strip */
+    .wave-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .wave-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .wave-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .wave-chip .label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+    }
+
+    .wave-chip .date {
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .wave-chip .countdown {
+      font-size: 11px;
+      color: #fb7185;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge.green {
+      background: var(--green-soft);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .badge.amber {
+      background: var(--amber-soft);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    .badge.red {
+      background: var(--red-soft);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .badge.rose {
+      background: var(--accent-soft);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.35);
+    }
+
+    .badge.muted {
+      background: var(--surface-3);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Box Office Grid */
+    .venue-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .venue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .venue-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .venue-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+
+    .venue-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .venue-meta {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* Watchlist Items */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .watch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .watch-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .watch-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .watch-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .watch-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    .status-pill-btn {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .text-btn:hover {
+      background: var(--surface-3);
+      color: var(--text);
+    }
+
+    .text-btn.danger:hover {
+      background: var(--red-soft);
+      color: #fca5a5;
+    }
+
+    /* Planner Controls */
+    .planner-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-box .val {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-box .lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .stat-box.has-clash {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .stat-box.has-clash .val {
+      color: #f87171;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    /* Day Strip */
+    .day-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+
+    .day-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-pill {
+      flex: 0 0 auto;
+      min-width: 56px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      scroll-snap-align: center;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .day-pill .dow {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .day-pill .num {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .day-pill .indicators {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 8px;
+    }
+
+    .day-pill .mini-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .day-pill .mini-dot.clash {
+      background: var(--red);
+      box-shadow: 0 0 6px var(--red);
+    }
+
+    .day-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .day-pill.active .dow {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .day-pill.active .mini-dot {
+      background: #fff;
+    }
+
+    .day-pill.active .mini-dot.clash {
+      background: #fef08a;
+    }
+
+    /* Schedule Cards & Transfer Connectors */
+    .show-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      position: relative;
+    }
+
+    .show-card.clash-card {
+      border-color: rgba(239, 68, 68, 0.65);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.1), var(--surface));
+      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.18);
+    }
+
+    .show-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .show-time {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fda4af;
+      letter-spacing: 0.01em;
+    }
+
+    .show-title {
+      margin: 4px 0 2px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .show-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .ref-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .ref-chip:hover {
+      border-color: var(--accent);
+    }
+
+    .show-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .transfer-bar {
+      margin: -2px 0 -2px 18px;
+      padding: 8px 12px;
+      border-left: 2px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .transfer-bar.clash {
+      border-left: 3px solid var(--red);
+      background: var(--red-soft);
+      border-radius: 0 10px 10px 0;
+      color: #fecaca;
+      margin-left: 12px;
+    }
+
+    .transfer-bar.ok {
+      border-left-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .day-divider {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fda4af;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 18px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 13px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(12, 12, 16, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px calc(env(safe-area-inset-bottom) + 8px);
+    }
+
+    .bottom-nav-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(225, 29, 72, 0.35);
+      color: #fff;
+    }
+
+    .nav-btn.active svg {
+      color: #fb7185;
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .field input, .field select {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .chip-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-3);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Walking Matrix Table */
+    .matrix-wrap {
+      overflow-x: auto;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .matrix-table th, .matrix-table td {
+      padding: 8px 6px;
+      border: 1px solid var(--border);
+    }
+
+    .matrix-table th {
+      background: var(--surface-3);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .matrix-table td.walk-short { color: #34d399; }
+    .matrix-table td.walk-med { color: #fbbf24; }
+    .matrix-table td.walk-long { color: #f87171; font-weight: 700; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 14px);
+      transform: translateX(-50%) translateY(16px);
+      background: #1f1f26;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 80;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">F27</div>
+        <div>
+          <h1>Fringe Radar 2027</h1>
+          <p id="syncSubtitle">Aug 6 – 30, 2027 · Edinburgh</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="refreshBtn" title="Reload watchlist & box office state">
+        <span>↻</span><span>Refresh</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: TICKET RADAR -->
+    <section id="view-radar" class="view active" aria-label="Ticket Radar">
+      <div class="push-banner">
+        <div class="push-copy">
+          <h2>Instant 2027 Ticket Drop Alerts</h2>
+          <p id="pushStatusText">Get push alerts via OneSignal the moment a tracked box office or wave goes live.</p>
+        </div>
+        <button class="icon-btn primary" id="enablePushBtn">🔔 Enable Push Alerts</button>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">Official 2027 Release Waves</h2>
+        <span class="badge rose">80th Anniversary</span>
+      </div>
+      <div class="wave-strip" id="waveStrip"></div>
+
+      <div class="section-head">
+        <h2 class="section-title">Live Box Offices (7)</h2>
+        <span class="badge muted" id="lastScanBadge">Loading…</span>
+      </div>
+      <div class="venue-grid" id="boxOfficeGrid"></div>
+
+      <div class="section-head">
+        <h2 class="section-title">Watchlist (<span id="watchCount">0</span>)</h2>
+        <div style="display:flex; gap:6px;">
+          <button class="icon-btn" id="exportWatchlistBtn" title="Export watchlist.json">Export</button>
+          <button class="icon-btn primary" id="openAddWatchBtn">+ Add Show</button>
+        </div>
+      </div>
+      <div class="stack" id="watchlistContainer"></div>
+    </section>
+
+    <!-- TAB 2: AUG 6-30 PLANNER -->
+    <section id="view-planner" class="view" aria-label="Aug 6–30 Planner">
+      <div class="planner-stats">
+        <div class="stat-box">
+          <div class="val" id="statTotalShows">0</div>
+          <div class="lbl">Booked Shows</div>
+        </div>
+        <div class="stat-box">
+          <div class="val" id="statDayShows">0</div>
+          <div class="lbl" id="statDayLabel">Selected Day</div>
+        </div>
+        <div class="stat-box" id="statClashBox">
+          <div class="val" id="statClashes">0</div>
+          <div class="lbl">Clashes / &lt;20m</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="icon-btn primary" id="openAddShowBtn">+ Add Booked Show</button>
+        <button class="icon-btn" id="openMatrixBtn">🚶 Walk Matrix</button>
+        <button class="icon-btn" id="exportPlannerBtn">⬇ Export JSON</button>
+        <button class="icon-btn" id="importPlannerBtn">⬆ Import JSON</button>
+        <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+      </div>
+
+      <div class="day-strip" id="dayStrip" role="tablist" aria-label="Festival Days August 6 to 30"></div>
+
+      <div class="section-head">
+        <h2 class="section-title" id="plannerDayHeading">Friday, 6 Aug 2027</h2>
+        <span class="badge muted" id="plannerClashSummary">No clashes</span>
+      </div>
+
+      <div class="stack" id="plannerTimeline"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Primary">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="radar" id="navRadar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="2"></circle>
+          <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
+        </svg>
+        <span>Ticket Radar</span>
+      </button>
+      <button class="nav-btn" data-tab="planner" id="navPlanner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Aug 6–30 Planner</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: Add Watchlist Item -->
+  <div class="modal-backdrop" id="watchModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="watchModalTitle">
+      <div class="modal-head">
+        <h3 id="watchModalTitle">Track New 2027 Show</h3>
+        <button class="text-btn" data-close="watchModal">✕ Close</button>
+      </div>
+      <form id="watchForm" class="form-grid">
+        <div class="field">
+          <label for="watchTitleInput">Show / Artist / Wave Title</label>
+          <input id="watchTitleInput" type="text" placeholder="e.g. Sam Campbell Work-in-Progress" required />
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="watchVenueInput">Venue / Box Office</label>
+            <select id="watchVenueInput">
+              <option value="EdFringe Official">EdFringe Official</option>
+              <option value="Pleasance">Pleasance</option>
+              <option value="Monkey Barrel">Monkey Barrel</option>
+              <option value="Underbelly">Underbelly</option>
+              <option value="Assembly">Assembly</option>
+              <option value="Summerhall">Summerhall</option>
+              <option value="Traverse">Traverse</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="watchStatusInput">Status</label>
+            <select id="watchStatusInput">
+              <option value="Watchlist">Watchlist</option>
+              <option value="On Sale">On Sale</option>
+              <option value="Booked">Booked</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="icon-btn primary" style="width:100%; height:44px; justify-content:center;">
+          Save to Watchlist
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Booked Show -->
+  <div class="modal-backdrop" id="showModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="showModalTitle">
+      <div class="modal-head">
+        <h3 id="showModalTitle">Add Booked Show</h3>
+        <button class="text-btn" data-close="showModal">✕ Close</button>
+      </div>
+      <form id="showForm" class="form-grid">
+        <input type="hidden" id="showIdInput" />
+        <div class="field">
+          <label for="showTitleInput">Show Title</label>
+          <input id="showTitleInput" type="text" placeholder="e.g. Pleasance Comedy Reserve" required />
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="showDateInput">Date (Aug 6–30, 2027)</label>
+            <select id="showDateInput" required></select>
+          </div>
+          <div class="field">
+            <label for="showTimeInput">Start Time</label>
+            <input id="showTimeInput" type="time" value="19:00" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="showDurationInput">Duration (mins)</label>
+            <input id="showDurationInput" type="number" min="15" max="300" step="5" value="60" required />
+            <div class="quick-chips">
+              <button type="button" class="chip-btn" data-dur="50">50m</button>
+              <button type="button" class="chip-btn" data-dur="60">60m</button>
+              <button type="button" class="chip-btn" data-dur="75">75m</button>
+              <button type="button" class="chip-btn" data-dur="90">90m</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="showVenueInput">Venue</label>
+            <select id="showVenueInput" required>
+              <option value="Pleasance">Pleasance</option>
+              <option value="Monkey Barrel">Monkey Barrel</option>
+              <option value="Underbelly">Underbelly</option>
+              <option value="Assembly">Assembly</option>
+              <option value="Summerhall">Summerhall</option>
+              <option value="Traverse">Traverse</option>
+              <option value="Other">Other Venue</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="showRefInput">Booking Ref</label>
+            <input id="showRefInput" type="text" placeholder="e.g. EDF-849201" />
+          </div>
+          <div class="field">
+            <label for="showRoomInput">Room / Notes (optional)</label>
+            <input id="showRoomInput" type="text" placeholder="e.g. Courtyard, Unreserved" />
+          </div>
+        </div>
+        <button type="submit" class="icon-btn primary" style="width:100%; height:44px; justify-content:center;">
+          Save Show to Schedule
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Walking Time Matrix -->
+  <div class="modal-backdrop" id="matrixModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="matrixModalTitle">
+      <div class="modal-head">
+        <h3 id="matrixModalTitle">Edinburgh Venue Walking Matrix (mins)</h3>
+        <button class="text-btn" data-close="matrixModal">✕ Close</button>
+      </div>
+      <p style="margin:0 0 12px; font-size:12px; color:var(--text-muted);">
+        Estimated brisk festival walking times between major hubs. Red clash warnings trigger whenever two shows overlap or the gap between consecutive venues is under <strong>20 minutes</strong> (or shorter than the walk).
+      </p>
+      <div class="matrix-wrap" id="matrixWrap"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const BOX_OFFICES = [
+        { name: "EdFringe", url: "https://www.edfringe.com" },
+        { name: "Pleasance", url: "https://www.pleasance.co.uk" },
+        { name: "Monkey Barrel", url: "https://www.monkeybarrelcomedy.com" },
+        { name: "Underbelly", url: "https://www.underbellyedinburgh.co.uk" },
+        { name: "Assembly", url: "https://www.assemblyfestival.com" },
+        { name: "Summerhall", url: "https://www.summerhall.co.uk" },
+        { name: "Traverse", url: "https://www.traverse.co.uk" }
+      ];
+
+      const PLANNER_VENUES = [
+        "Pleasance",
+        "Monkey Barrel",
+        "Underbelly",
+        "Assembly",
+        "Summerhall",
+        "Traverse"
+      ];
+
+      // Realistic walking times (minutes) between major Edinburgh Fringe hubs
+      const WALK_MATRIX = {
+        "Pleasance":     { "Pleasance": 5,  "Monkey Barrel": 7,  "Underbelly": 7,  "Assembly": 8,  "Summerhall": 10, "Traverse": 21 },
+        "Monkey Barrel": { "Pleasance": 7,  "Monkey Barrel": 5,  "Underbelly": 9,  "Assembly": 10, "Summerhall": 14, "Traverse": 17 },
+        "Underbelly":    { "Pleasance": 7,  "Monkey Barrel": 9,  "Underbelly": 5,  "Assembly": 3,  "Summerhall": 8,  "Traverse": 15 },
+        "Assembly":      { "Pleasance": 8,  "Monkey Barrel": 10, "Underbelly": 3,  "Assembly": 5,  "Summerhall": 7,  "Traverse": 16 },
+        "Summerhall":    { "Pleasance": 10, "Monkey Barrel": 14, "Underbelly": 8,  "Assembly": 7,  "Summerhall": 5,  "Traverse": 22 },
+        "Traverse":      { "Pleasance": 21, "Monkey Barrel": 17, "Underbelly": 15, "Assembly": 16, "Summerhall": 22, "Traverse": 5  }
+      };
+
+      const MIN_TRANSFER_BUFFER = 20; // minutes
+      const LS_WATCHLIST_KEY = "fringe2027_watchlist_v1";
+      const LS_PLANNER_KEY = "fringe2027_planner_v1";
+      const LS_SELECTED_DAY = "fringe2027_selected_day";
+
+      const DEFAULT_SCHEDULE = {
+        wave_1_on_sale: "2027-02-18",
+        wave_2_on_sale: "2027-04-01",
+        wave_3_on_sale: "2027-05-05",
+        full_programme_launch: "2027-06-02"
+      };
+
+      const FESTIVAL_DAYS = Array.from({ length: 25 }, (_, i) => {
+        const day = 6 + i;
+        const iso = `2027-08-${String(day).padStart(2, "0")}`;
+        const d = new Date(2027, 7, day);
+        const dow = d.toLocaleDateString("en-GB", { weekday: "short" });
+        const longLabel = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
+        return { iso, day, dow, longLabel };
+      });
+
+      let stateData = {};
+      let remoteWatchlist = { festival_dates: "2027-08-06 to 2027-08-30", shows: [] };
+      let watchlistShows = [];
+      let bookedShows = [];
+      let selectedDay = localStorage.getItem(LS_SELECTED_DAY) || "2027-08-06";
+
+      // Utilities
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getWalkMinutes(v1, v2) {
+        if (!v1 || !v2) return 15;
+        if (WALK_MATRIX[v1] && typeof WALK_MATRIX[v1][v2] === "number") {
+          return WALK_MATRIX[v1][v2];
+        }
+        return v1 === v2 ? 5 : 15;
+      }
+
+      function timeToMinutes(hhmm) {
+        const [h, m] = String(hhmm || "00:00").split(":").map(Number);
+        return (h || 0) * 60 + (m || 0);
+      }
+
+      function minutesToTime(total) {
+        const wrapped = ((total % 1440) + 1440) % 1440;
+        const h = String(Math.floor(wrapped / 60)).padStart(2, "0");
+        const m = String(wrapped % 60).padStart(2, "0");
+        return `${h}:${m}`;
+      }
+
+      function formatRelativeTime(isoStr) {
+        if (!isoStr) return "Never checked";
+        const dt = new Date(isoStr);
+        if (Number.isNaN(dt.getTime())) return isoStr;
+        const diffSec = Math.round((Date.now() - dt.getTime()) / 1000);
+        if (diffSec < 60) return "Just now";
+        if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+        if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+        return dt.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+      }
+
+      function daysUntil(isoDate) {
+        const target = new Date(isoDate + "T09:00:00");
+        const diff = Math.ceil((target - Date.now()) / (1000 * 60 * 60 * 24));
+        if (diff < 0) return "Passed";
+        if (diff === 0) return "Today!";
+        return `In ${diff}d`;
+      }
+
+      function formatShortDate(isoDate) {
+        const d = new Date(isoDate + "T12:00:00");
+        return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      }
+
+      // Data Loading
+      function loadLocalPlanner() {
+        try {
+          const raw = localStorage.getItem(LS_PLANNER_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          bookedShows = Array.isArray(parsed) ? parsed : [];
+        } catch {
+          bookedShows = [];
+        }
+      }
+
+      function saveLocalPlanner() {
+        localStorage.setItem(LS_PLANNER_KEY, JSON.stringify(bookedShows));
+      }
+
+      function loadLocalWatchlist(fallbackShows) {
+        try {
+          const raw = localStorage.getItem(LS_WATCHLIST_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch {
+          // ignore
+        }
+        return fallbackShows.map((s) => ({ ...s }));
+      }
+
+      function saveLocalWatchlist() {
+        localStorage.setItem(LS_WATCHLIST_KEY, JSON.stringify(watchlistShows));
+      }
+
+      async function fetchRemoteData(silent = false) {
+        const bust = `?t=${Date.now()}`;
+        try {
+          const [wlRes, stRes] = await Promise.allSettled([
+            fetch(`./watchlist.json${bust}`, { cache: "no-store" }),
+            fetch(`./state/last_seen.json${bust}`, { cache: "no-store" })
+          ]);
+
+          if (wlRes.status === "fulfilled" && wlRes.value.ok) {
+            remoteWatchlist = await wlRes.value.json();
+          }
+          if (stRes.status === "fulfilled" && stRes.value.ok) {
+            stateData = await stRes.value.json();
+          }
+        } catch (err) {
+          console.warn("Offline or local file fallback:", err);
+        }
+
+        const defaultShows = Array.isArray(remoteWatchlist.shows) && remoteWatchlist.shows.length
+          ? remoteWatchlist.shows
+          : [
+              { title: "EdFringe Early-Bird Wave 1", venue: "EdFringe Official", status: "Watchlist" },
+              { title: "Pleasance Comedy Reserve / Previews", venue: "Pleasance", status: "Watchlist" },
+              { title: "Monkey Barrel Headliners", venue: "Monkey Barrel", status: "Watchlist" }
+            ];
+
+        watchlistShows = loadLocalWatchlist(defaultShows);
+        renderRadar();
+        if (!silent) showToast("Radar refreshed");
+      }
+
+      // Render Tab 1: Ticket Radar
+      function renderRadar() {
+        // Waves
+        const sched = { ...DEFAULT_SCHEDULE, ...(stateData.official_2027_schedule || {}) };
+        const waves = [
+          { label: "Wave 1", date: sched.wave_1_on_sale },
+          { label: "Wave 2", date: sched.wave_2_on_sale },
+          { label: "Wave 3", date: sched.wave_3_on_sale },
+          { label: "Full Launch", date: sched.full_programme_launch }
+        ];
+        $("waveStrip").innerHTML = waves.map((w) => `
+          <div class="wave-chip">
+            <div class="label">${escapeHtml(w.label)}</div>
+            <div class="date">${escapeHtml(formatShortDate(w.date))}</div>
+            <div class="countdown">${escapeHtml(daysUntil(w.date))}</div>
+          </div>
+        `).join("");
+
+        // Box Offices
+        let latestCheck = null;
+        $("boxOfficeGrid").innerHTML = BOX_OFFICES.map((bo) => {
+          const info = stateData[bo.name] || {};
+          if (info.last_checked && (!latestCheck || info.last_checked > latestCheck)) {
+            latestCheck = info.last_checked;
+          }
+          const has2027 = Boolean(info.mentions_2027);
+          const matches = Array.isArray(info.matched_shows) ? info.matched_shows : [];
+          const badgeClass = matches.length ? "rose" : (has2027 ? "green" : "muted");
+          const badgeLabel = matches.length
+            ? `${matches.length} Match${matches.length > 1 ? "es" : ""}`
+            : (has2027 ? "2027 Mentioned" : "No 2027 Yet");
+
+          return `
+            <a class="venue-card" href="${bo.url}" target="_blank" rel="noopener noreferrer">
+              <div>
+                <div class="venue-name">${escapeHtml(bo.name)}</div>
+                <div class="venue-meta">${escapeHtml(formatRelativeTime(info.last_checked))}</div>
+              </div>
+              <span class="badge ${badgeClass}"><span class="dot"></span>${escapeHtml(badgeLabel)}</span>
+            </a>
+          `;
+        }).join("");
+
+        $("lastScanBadge").textContent = latestCheck ? `Scanned ${formatRelativeTime(latestCheck)}` : "Awaiting scan";
+
+        // Watchlist
+        $("watchCount").textContent = String(watchlistShows.length);
+        const wlStatusMap = stateData.watchlist_status || {};
+
+        if (!watchlistShows.length) {
+          $("watchlistContainer").innerHTML = `
+            <div class="empty-state">
+              <h3>Your watchlist is empty</h3>
+              <p>Add 2027 shows, artists, or venue waves to monitor.</p>
+              <button class="icon-btn primary" onclick="document.getElementById('openAddWatchBtn').click()">+ Add Show</button>
+            </div>
+          `;
+          return;
+        }
+
+        $("watchlistContainer").innerHTML = watchlistShows.map((item, idx) => {
+          const extra = wlStatusMap[item.title] || {};
+          const st = item.status || "Watchlist";
+          const stClass = st === "On Sale" ? "green" : (st === "Booked" ? "rose" : "amber");
+          const noteLine = extra.next_date
+            ? `Next date: ${formatShortDate(extra.next_date)}${extra.notes ? " · " + extra.notes : ""}`
+            : (extra.notes || "Tap status pill to update locally");
+
+          return `
+            <div class="watch-card">
+              <div class="watch-top">
+                <div>
+                  <h3 class="watch-title">${escapeHtml(item.title)}</h3>
+                  <div class="watch-sub">${escapeHtml(item.venue || "Any Venue")}</div>
+                </div>
+                <button class="status-pill-btn" data-cycle-watch="${idx}" title="Tap to cycle status">
+                  <span class="badge ${stClass}"><span class="dot"></span>${escapeHtml(st)}</span>
+                </button>
+              </div>
+              <div class="watch-actions">
+                <span style="font-size:11px; color:var(--text-dim); flex:1;">${escapeHtml(noteLine)}</span>
+                <button class="text-btn danger" data-del-watch="${idx}">Remove</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Clash & Travel Engine for Planner
+      function analyzeDayShows(shows) {
+        const sorted = [...shows].sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
+        const clashesByIndex = sorted.map(() => []);
+        const transfers = [];
+        let clashCount = 0;
+
+        for (let i = 0; i < sorted.length - 1; i++) {
+          const cur = sorted[i];
+          const nxt = sorted[i + 1];
+          const curEnd = timeToMinutes(cur.startTime) + Number(cur.duration || 60);
+          const nxtStart = timeToMinutes(nxt.startTime);
+          const gap = nxtStart - curEnd;
+          const sameVenue = cur.venue === nxt.venue;
+          const walk = getWalkMinutes(cur.venue, nxt.venue);
+
+          let status = "ok";
+          let message = "";
+
+          if (gap < 0) {
+            status = "clash";
+            const overlap = Math.abs(gap);
+            message = `OVERLAP CLASH · Overlaps by ${overlap}m`;
+            clashesByIndex[i].push(`Overlap (${overlap}m)`);
+            clashesByIndex[i + 1].push(`Overlap (${overlap}m)`);
+            clashCount++;
+          } else if (!sameVenue && (gap < MIN_TRANSFER_BUFFER || gap < walk)) {
+            status = "clash";
+            if (gap < walk) {
+              message = `WALK CLASH · ${gap}m gap < ${walk}m walk (${cur.venue} → ${nxt.venue})`;
+            } else {
+              message = `TIGHT BUFFER (<20m) · ${gap}m gap · ${walk}m walk (${cur.venue} → ${nxt.venue})`;
+            }
+            clashesByIndex[i].push(`<20m transfer`);
+            clashesByIndex[i + 1].push(`<20m transfer`);
+            clashCount++;
+          } else if (sameVenue && gap < MIN_TRANSFER_BUFFER) {
+            status = "clash";
+            message = `TIGHT BUFFER (<20m) · Only ${gap}m between shows at ${cur.venue}`;
+            clashesByIndex[i].push(`<20m gap`);
+            clashesByIndex[i + 1].push(`<20m gap`);
+            clashCount++;
+          } else {
+            const spare = gap - walk;
+            message = sameVenue
+              ? `Same venue (${cur.venue}) · ${gap}m break`
+              : `🚶 ${walk}m walk (${cur.venue} → ${nxt.venue}) · ${gap}m gap (${spare}m spare)`;
+          }
+
+          transfers.push({ status, message, gap, walk });
+        }
+
+        return { sorted, clashesByIndex, transfers, clashCount };
+      }
+
+      // Render Tab 2: Planner
+      function renderPlanner() {
+        const byDay = {};
+        let totalClashes = 0;
+        FESTIVAL_DAYS.forEach((d) => { byDay[d.iso] = []; });
+        bookedShows.forEach((s) => {
+          if (!byDay[s.date]) byDay[s.date] = [];
+          byDay[s.date].push(s);
+        });
+
+        const dayAnalyses = {};
+        Object.keys(byDay).forEach((iso) => {
+          const analysis = analyzeDayShows(byDay[iso]);
+          dayAnalyses[iso] = analysis;
+          totalClashes += analysis.clashCount;
+        });
+
+        // Day strip (All + Aug 6..30)
+        const allActive = selectedDay === "ALL";
+        const stripHtml = [
+          `<button class="day-pill ${allActive ? "active" : ""}" data-day="ALL">
+            <span class="dow">Aug</span>
+            <span class="num">All</span>
+            <span class="indicators">
+              ${bookedShows.length ? `<span class="mini-dot"></span>` : ""}
+              ${totalClashes ? `<span class="mini-dot clash"></span>` : ""}
+            </span>
+          </button>`,
+          ...FESTIVAL_DAYS.map((d) => {
+            const info = dayAnalyses[d.iso];
+            const count = info.sorted.length;
+            const hasClash = info.clashCount > 0;
+            return `
+              <button class="day-pill ${selectedDay === d.iso ? "active" : ""}" data-day="${d.iso}" role="tab" aria-selected="${selectedDay === d.iso}">
+                <span class="dow">${d.dow}</span>
+                <span class="num">${d.day}</span>
+                <span class="indicators">
+                  ${count ? `<span class="mini-dot"></span>` : ""}
+                  ${hasClash ? `<span class="mini-dot clash"></span>` : ""}
+                </span>
+              </button>
+            `;
+          })
+        ].join("");
+        $("dayStrip").innerHTML = stripHtml;
+
+        // Stats
+        $("statTotalShows").textContent = String(bookedShows.length);
+        const currentShowsCount = allActive ? bookedShows.length : (dayAnalyses[selectedDay]?.sorted.length || 0);
+        const currentClashes = allActive ? totalClashes : (dayAnalyses[selectedDay]?.clashCount || 0);
+        $("statDayShows").textContent = String(currentShowsCount);
+        $("statDayLabel").textContent = allActive ? "All 25 Days" : `Aug ${selectedDay.slice(-2)}`;
+        $("statClashes").textContent = String(currentClashes);
+        $("statClashBox").classList.toggle("has-clash", currentClashes > 0);
+
+        const dayObj = FESTIVAL_DAYS.find((d) => d.iso === selectedDay);
+        $("plannerDayHeading").textContent = allActive ? "Full Itinerary (Aug 6 – 30, 2027)" : (dayObj ? dayObj.longLabel : selectedDay);
+        const clashBadge = $("plannerClashSummary");
+        if (currentClashes > 0) {
+          clashBadge.className = "badge red";
+          clashBadge.innerHTML = `<span class="dot"></span>${currentClashes} Clash Warning${currentClashes > 1 ? "s" : ""}`;
+        } else {
+          clashBadge.className = "badge green";
+          clashBadge.innerHTML = `<span class="dot"></span>Clear Schedule`;
+        }
+
+        // Render timeline
+        const container = $("plannerTimeline");
+        if (allActive) {
+          const populatedDays = FESTIVAL_DAYS.filter((d) => dayAnalyses[d.iso].sorted.length > 0);
+          if (!populatedDays.length) {
+            container.innerHTML = renderEmptyPlannerHtml("No shows scheduled yet");
+            return;
+          }
+          container.innerHTML = populatedDays.map((d) => {
+            const a = dayAnalyses[d.iso];
+            return `
+              <div class="day-divider">
+                <span>${escapeHtml(d.longLabel)}</span>
+                ${a.clashCount ? `<span class="badge red">${a.clashCount} clash${a.clashCount > 1 ? "es" : ""}</span>` : `<span class="badge muted">${a.sorted.length} show${a.sorted.length > 1 ? "s" : ""}</span>`}
+              </div>
+              ${renderDayCardsHtml(a)}
+            `;
+          }).join("");
+        } else {
+          const analysis = dayAnalyses[selectedDay] || { sorted: [], clashesByIndex: [], transfers: [], clashCount: 0 };
+          if (!analysis.sorted.length) {
+            container.innerHTML = renderEmptyPlannerHtml(`No shows booked for ${dayObj ? dayObj.longLabel : selectedDay}`);
+            return;
+          }
+          container.innerHTML = renderDayCardsHtml(analysis);
+        }
+      }
+
+      function renderEmptyPlannerHtml(title) {
+        return `
+          <div class="empty-state">
+            <h3>${escapeHtml(title)}</h3>
+            <p>Add booked shows with start times, venues, and booking refs. Travel clashes (&lt;20 min) are flagged automatically.</p>
+            <button class="icon-btn primary" onclick="document.getElementById('openAddShowBtn').click()">+ Add Booked Show</button>
+          </div>
+        `;
+      }
+
+      function renderDayCardsHtml(analysis) {
+        return analysis.sorted.map((show, i) => {
+          const startMins = timeToMinutes(show.startTime);
+          const endTime = minutesToTime(startMins + Number(show.duration || 60));
+          const clashReasons = analysis.clashesByIndex[i] || [];
+          const hasClash = clashReasons.length > 0;
+          const transfer = analysis.transfers[i];
+
+          const cardHtml = `
+            <article class="show-card ${hasClash ? "clash-card" : ""}">
+              <div class="show-header">
+                <div>
+                  <div class="show-time">${escapeHtml(show.startTime)} – ${escapeHtml(endTime)} · ${escapeHtml(show.duration)}m</div>
+                  <h3 class="show-title">${escapeHtml(show.title)}</h3>
+                </div>
+                ${hasClash
+                  ? `<span class="badge red"><span class="dot"></span>CLASH</span>`
+                  : `<span class="badge muted">${escapeHtml(show.venue)}</span>`}
+              </div>
+              <div class="show-meta">
+                <span>📍 ${escapeHtml(show.venue)}${show.room ? ` · ${escapeHtml(show.room)}` : ""}</span>
+                ${show.bookingRef ? `<button type="button" class="ref-chip" data-copy-ref="${escapeHtml(show.bookingRef)}" title="Tap to copy booking reference">🎟 ${escapeHtml(show.bookingRef)} ⧉</button>` : ""}
+              </div>
+              <div class="show-footer">
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  ${clashReasons.map((r) => `<span class="badge red">${escapeHtml(r)}</span>`).join("")}
+                </div>
+                <div style="display:flex; gap:4px; margin-left:auto;">
+                  <button class="text-btn" data-edit-show="${escapeHtml(show.id)}">Edit</button>
+                  <button class="text-btn danger" data-del-show="${escapeHtml(show.id)}">Delete</button>
+                </div>
+              </div>
+            </article>
+          `;
+
+          const transferHtml = transfer
+            ? `<div class="transfer-bar ${transfer.status}">
+                <span>${escapeHtml(transfer.message)}</span>
+                ${transfer.status === "clash" ? `<span class="badge red">CHECK BUFFER</span>` : ""}
+              </div>`
+            : "";
+
+          return cardHtml + transferHtml;
+        }).join("");
+      }
+
+      // Render Walking Matrix
+      function renderWalkingMatrix() {
+        const headers = PLANNER_VENUES.map((v) => `<th>${escapeHtml(v.split(" ")[0])}</th>`).join("");
+        const rows = PLANNER_VENUES.map((v1) => {
+          const cells = PLANNER_VENUES.map((v2) => {
+            const m = getWalkMinutes(v1, v2);
+            const cls = v1 === v2 ? "" : (m <= 9 ? "walk-short" : (m <= 15 ? "walk-med" : "walk-long"));
+            return `<td class="${cls}">${v1 === v2 ? "—" : `${m}m`}</td>`;
+          }).join("");
+          return `<tr><th>${escapeHtml(v1)}</th>${cells}</tr>`;
+        }).join("");
+
+        $("matrixWrap").innerHTML = `
+          <table class="matrix-table">
+            <thead><tr><th>From \\ To</th>${headers}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+
+      // Populate Date Dropdown
+      function initDateDropdown() {
+        $("showDateInput").innerHTML = FESTIVAL_DAYS.map((d) =>
+          `<option value="${d.iso}">${d.dow}, ${d.day} Aug 2027</option>`
+        ).join("");
+      }
+
+      // Modals
+      function openModal(id) {
+        $(id).classList.add("open");
+      }
+      function closeModal(id) {
+        $(id).classList.remove("open");
+      }
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+        bd.addEventListener("click", (e) => {
+          if (e.target === bd) bd.classList.remove("open");
+        });
+      });
+
+      // Tab Switching
+      function switchTab(tab) {
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        $(`view-${tab}`).classList.add("active");
+        document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // OneSignal Push Alerts Wiring
+      function updatePushButtonUI() {
+        const btn = $("enablePushBtn");
+        const statusEl = $("pushStatusText");
+        if ("Notification" in window && Notification.permission === "granted") {
+          btn.textContent = "✓ Push Alerts Active";
+          btn.classList.remove("primary");
+          statusEl.textContent = "Push alerts are active for this device via OneSignal.";
+        }
+      }
+
+      $("enablePushBtn").addEventListener("click", () => {
+        window.OneSignalDeferred = window.OneSignalDeferred || [];
+        window.OneSignalDeferred.push(async function (OneSignal) {
+          try {
+            await OneSignal.Notifications.requestPermission();
+            await OneSignal.User.PushSubscription.optIn();
+            updatePushButtonUI();
+            showToast("Push alerts enabled!");
+          } catch (err) {
+            console.warn(err);
+            showToast("Could not enable push alerts — check OneSignal App ID & permissions");
+          }
+        });
+      });
+
+      // Watchlist Interactions
+      $("openAddWatchBtn").addEventListener("click", () => {
+        $("watchForm").reset();
+        openModal("watchModal");
+        setTimeout(() => $("watchTitleInput").focus(), 60);
+      });
+
+      $("watchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = $("watchTitleInput").value.trim();
+        if (!title) return;
+        watchlistShows.unshift({
+          title,
+          venue: $("watchVenueInput").value,
+          status: $("watchStatusInput").value
+        });
+        saveLocalWatchlist();
+        renderRadar();
+        closeModal("watchModal");
+        showToast("Added to watchlist");
+      });
+
+      $("watchlistContainer").addEventListener("click", (e) => {
+        const cycleBtn = e.target.closest("[data-cycle-watch]");
+        if (cycleBtn) {
+          const idx = Number(cycleBtn.dataset.cycleWatch);
+          const order = ["Watchlist", "On Sale", "Booked"];
+          const cur = watchlistShows[idx]?.status || "Watchlist";
+          watchlistShows[idx].status = order[(order.indexOf(cur) + 1) % order.length];
+          saveLocalWatchlist();
+          renderRadar();
+          return;
+        }
+        const delBtn = e.target.closest("[data-del-watch]");
+        if (delBtn) {
+          const idx = Number(delBtn.dataset.delWatch);
+          watchlistShows.splice(idx, 1);
+          saveLocalWatchlist();
+          renderRadar();
+          showToast("Removed from watchlist");
+        }
+      });
+
+      $("exportWatchlistBtn").addEventListener("click", () => {
+        const payload = {
+          festival_dates: remoteWatchlist.festival_dates || "2027-08-06 to 2027-08-30",
+          shows: watchlistShows
+        };
+        downloadJson(payload, "watchlist.json");
+        showToast("Exported watchlist.json");
+      });
+
+      // Planner Interactions
+      $("dayStrip").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-day]");
+        if (!pill) return;
+        selectedDay = pill.dataset.day;
+        localStorage.setItem(LS_SELECTED_DAY, selectedDay);
+        renderPlanner();
+      });
+
+      $("openAddShowBtn").addEventListener("click", () => {
+        $("showForm").reset();
+        $("showIdInput").value = "";
+        $("showModalTitle").textContent = "Add Booked Show";
+        $("showDateInput").value = selectedDay === "ALL" ? "2027-08-06" : selectedDay;
+        $("showDurationInput").value = "60";
+        openModal("showModal");
+        setTimeout(() => $("showTitleInput").focus(), 60);
+      });
+
+      document.querySelectorAll("[data-dur]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $("showDurationInput").value = btn.dataset.dur;
+        });
+      });
+
+      $("showForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = $("showIdInput").value || `show_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const entry = {
+          id,
+          title: $("showTitleInput").value.trim(),
+          date: $("showDateInput").value,
+          startTime: $("showTimeInput").value,
+          duration: Math.max(15, Number($("showDurationInput").value) || 60),
+          venue: $("showVenueInput").value,
+          bookingRef: $("showRefInput").value.trim(),
+          room: $("showRoomInput").value.trim()
+        };
+        if (!entry.title) return;
+
+        const existingIdx = bookedShows.findIndex((s) => s.id === id);
+        if (existingIdx >= 0) {
+          bookedShows[existingIdx] = entry;
+          showToast("Updated show");
+        } else {
+          bookedShows.push(entry);
+          showToast("Show added to planner");
+        }
+
+        selectedDay = entry.date;
+        localStorage.setItem(LS_SELECTED_DAY, selectedDay);
+        saveLocalPlanner();
+        renderPlanner();
+        closeModal("showModal");
+      });
+
+      $("plannerTimeline").addEventListener("click", async (e) => {
+        const copyBtn = e.target.closest("[data-copy-ref]");
+        if (copyBtn) {
+          const ref = copyBtn.dataset.copyRef;
+          try {
+            await navigator.clipboard.writeText(ref);
+            showToast(`Copied ref: ${ref}`);
+          } catch {
+            showToast(`Ref: ${ref}`);
+          }
+          return;
+        }
+        const editBtn = e.target.closest("[data-edit-show]");
+        if (editBtn) {
+          const show = bookedShows.find((s) => s.id === editBtn.dataset.editShow);
+          if (!show) return;
+          $("showModalTitle").textContent = "Edit Booked Show";
+          $("showIdInput").value = show.id;
+          $("showTitleInput").value = show.title;
+          $("showDateInput").value = show.date;
+          $("showTimeInput").value = show.startTime;
+          $("showDurationInput").value = show.duration;
+          $("showVenueInput").value = show.venue;
+          $("showRefInput").value = show.bookingRef || "";
+          $("showRoomInput").value = show.room || "";
+          openModal("showModal");
+          return;
+        }
+        const delBtn = e.target.closest("[data-del-show]");
+        if (delBtn) {
+          bookedShows = bookedShows.filter((s) => s.id !== delBtn.dataset.delShow);
+          saveLocalPlanner();
+          renderPlanner();
+          showToast("Show removed");
+        }
+      });
+
+      $("openMatrixBtn").addEventListener("click", () => openModal("matrixModal"));
+
+      // Export & Import JSON
+      function downloadJson(obj, filename) {
+        const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      $("exportPlannerBtn").addEventListener("click", () => {
+        downloadJson({ exported_at: new Date().toISOString(), shows: bookedShows }, "fringe-2027-planner.json");
+        showToast("Exported planner JSON");
+      });
+
+      $("importPlannerBtn").addEventListener("click", () => $("importFileInput").click());
+
+      $("importFileInput").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.shows) ? parsed.shows : null);
+          if (!list) throw new Error("Invalid format");
+          const valid = list
+            .filter((s) => s && s.title && s.date && s.startTime)
+            .map((s) => ({
+              id: s.id || `show_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+              title: String(s.title),
+              date: String(s.date),
+              startTime: String(s.startTime),
+              duration: Math.max(15, Number(s.duration) || 60),
+              venue: String(s.venue || "Other"),
+              bookingRef: String(s.bookingRef || ""),
+              room: String(s.room || "")
+            }));
+          bookedShows = valid;
+          saveLocalPlanner();
+          renderPlanner();
+          showToast(`Imported ${valid.length} show${valid.length === 1 ? "" : "s"}`);
+        } catch {
+          showToast("Invalid JSON file — expected an array or { shows: [...] }");
+        } finally {
+          e.target.value = "";
+        }
+      });
+
+      $("refreshBtn").addEventListener("click", () => fetchRemoteData(false));
+
+      // Init
+      initDateDropdown();
+      renderWalkingMatrix();
+      loadLocalPlanner();
+      renderPlanner();
+      updatePushButtonUI();
+      fetchRemoteData(true);
+    })();
+  </script>
+</body>
+</html>

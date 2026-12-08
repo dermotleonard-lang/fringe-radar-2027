@@ -1,0 +1,8 @@
+{
+  "festival_dates": "2027-08-06 to 2027-08-30",
+  "shows": [
+    { "title": "EdFringe Early-Bird Wave 1", "venue": "EdFringe Official", "status": "Watchlist" },
+    { "title": "Pleasance Comedy Reserve / Previews", "venue": "Pleasance", "status": "Watchlist" },
+    { "title": "Monkey Barrel Headliners", "venue": "Monkey Barrel", "status": "Watchlist" }
+  ]
+}
