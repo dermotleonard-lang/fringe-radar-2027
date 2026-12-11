@@ -1,20 +1,20 @@
 {
   "EdFringe": {
-    "last_checked": "2026-12-11T03:45:47.343048+00:00",
+    "last_checked": "2026-12-11T05:48:02.375621+00:00",
     "mentions_2027": true,
     "url": "https://www.edfringe.com",
     "http_status": 200,
     "matched_shows": []
   },
   "Pleasance": {
-    "last_checked": "2026-12-11T03:45:47.882977+00:00",
+    "last_checked": "2026-12-11T05:48:03.040989+00:00",
     "mentions_2027": true,
     "url": "https://www.pleasance.co.uk",
     "http_status": 200,
     "matched_shows": []
   },
   "Monkey Barrel": {
-    "last_checked": "2026-12-11T03:45:49.187187+00:00",
+    "last_checked": "2026-12-11T05:48:05.240273+00:00",
     "mentions_2027": false,
     "url": "https://www.monkeybarrelcomedy.com",
     "http_status": 200,
@@ -22,14 +22,14 @@
     "last_alerted": "2026-12-10T15:53:49.977394+00:00"
   },
   "Underbelly": {
-    "last_checked": "2026-12-11T03:45:49.662247+00:00",
+    "last_checked": "2026-12-11T05:48:05.876312+00:00",
     "mentions_2027": true,
     "url": "https://www.underbellyedinburgh.co.uk",
     "http_status": 200,
     "matched_shows": []
   },
   "Assembly": {
-    "last_checked": "2026-12-11T03:45:50.156032+00:00",
+    "last_checked": "2026-12-11T05:48:06.674542+00:00",
     "mentions_2027": false,
     "url": "https://www.assemblyfestival.com",
     "http_status": 200,
@@ -43,7 +43,7 @@
     "matched_shows": []
   },
   "Traverse": {
-    "last_checked": "2026-12-11T03:45:51.037733+00:00",
+    "last_checked": "2026-12-11T05:48:07.924406+00:00",
     "mentions_2027": true,
     "url": "https://www.traverse.co.uk",
     "http_status": 200,
